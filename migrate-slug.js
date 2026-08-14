@@ -1,7 +1,8 @@
 // One-off migration script: Add slug column to jobs table
 const { neon } = require("@neondatabase/serverless");
+require('dotenv').config();
 
-const DATABASE_URL = "postgresql://neondb_owner:npg_eZSDY3ar9fsz@ep-steep-salad-aorca4l1-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
+const DATABASE_URL = process.env.DATABASE_URL;
 
 async function migrate() {
   const sql = neon(DATABASE_URL);
